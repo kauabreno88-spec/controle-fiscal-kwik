@@ -551,6 +551,57 @@ details.ajuda .texto-longo{padding-top:0}
 .etq{white-space:nowrap}
 .vazio a{color:var(--verde-esc);font-weight:700}
 
+/* Montar contracheque */
+dialog.largo{width:min(1240px,calc(100vw - 24px))}
+dialog.largo .m-corpo{display:block}
+.mt [hidden],.mt-chamada[hidden]{display:none!important}
+.mt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.mt-prev{position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
+.mt-sec{border:1px solid var(--borda);border-radius:12px;margin-bottom:10px;background:#fff}
+.mt-sec>summary{cursor:pointer;padding:11px 14px;font:700 13.5px var(--f-tit);list-style:none;display:flex;align-items:center;gap:8px}
+.mt-sec>summary::-webkit-details-marker{display:none}
+.mt-sec>summary::before{content:"▸";color:var(--verde-esc);transition:transform .15s}
+.mt-sec[open]>summary::before{transform:rotate(90deg)}
+.mt-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:2px 14px 14px;align-items:start}
+.mt-g .c1{grid-column:span 1}.mt-g .c2{grid-column:span 2}.mt-g .c3{grid-column:span 3}.mt-g .c4{grid-column:span 4}.mt-g .c6{grid-column:span 6}
+.mt-chk{display:flex;align-items:center;gap:8px;font-size:13px;align-self:center;padding:6px 0;cursor:pointer;line-height:1.3}
+.mt-chk input{width:18px;height:18px;flex:none;accent-color:var(--verde)}
+.mt-modo{display:flex;gap:8px;flex-wrap:wrap}
+.mt-modo label{flex:1 1 200px;border:1.5px solid var(--borda);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px}
+.mt-modo label:has(input:checked){border-color:var(--verde);background:var(--verde-suave)}
+.mt-modo input{accent-color:var(--verde)}
+.mt-info{font-size:12px;color:var(--texto-2);align-self:center;line-height:1.4}
+.mt-memo{font-size:12px;color:var(--texto-2);background:var(--verde-suave);border-radius:8px;padding:8px 10px;line-height:1.5}
+.mt-res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mt-res>div{border:1px solid var(--borda);border-radius:10px;padding:7px 10px;background:#fff;min-width:0}
+.mt-res small{display:block;font:700 9.5px var(--f-tit);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-3)}
+.mt-res b{font-size:14.5px;white-space:nowrap}
+.mt-res .liq{background:var(--verde-suave);border-color:var(--verde)}
+.mt-res .liq b{font-size:17px;color:var(--verde-esc)}
+.mt-avisos{grid-column:1/-1;margin:0;font-size:12px;color:var(--av-tx);background:var(--av-bg);border-radius:8px;padding:7px 10px}
+.mt-via{overflow:auto;max-height:calc(100vh - 330px);background:#fff;border-radius:8px}
+.mt-via .via{font-size:10px;min-width:520px}
+.mt-barra{display:none}
+.mt-wf{width:150px;font-size:11.5px}
+.mt-wf label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.mt-wf input{width:auto!important}
+.mt-chamada .bt svg{width:16px;height:16px}
+[data-montar] svg{width:16px;height:16px}
+@media (max-width:900px){
+  .mt{grid-template-columns:minmax(0,1fr)}
+  .mt-prev{position:static}
+  .mt-via{max-height:none}
+  .mt-barra{display:flex;position:sticky;top:-18px;z-index:3;gap:6px;justify-content:space-between;background:var(--tinta);color:#fff;border-radius:10px;padding:8px 12px;margin-bottom:10px;font-size:11.5px}
+  .mt-barra b{display:block;font-size:14px}
+  .mt-barra .liq b{color:var(--verde)}
+}
+@media (max-width:700px){
+  .mt-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt-g .c1{grid-column:span 1}.mt-g .c2,.mt-g .c3,.mt-g .c4,.mt-g .c6{grid-column:span 2}
+  .mt-res{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mt-res .liq{grid-column:span 2}
+}
+
 </style>
 </head>
 <body>
@@ -618,6 +669,8 @@ details.ajuda .texto-longo{padding-top:0}
         <p>Use as setas ‹ › para trocar a competência (ou toque no mês para escolher). Os botões com o nome das empresas filtram as telas.</p>
         <h3>Folha do mês</h3>
         <p><b>Gerar folha</b> monta os contracheques pelo cadastro com as tabelas de 2026. Toque no contracheque para ajustar faltas, horas extras e férias; ⎙ imprime em duas vias. Embaixo ficam as guias estimadas e o fechamento (eSocial, DCTFWeb, DARF, FGTS).</p>
+        <h3>Montar contracheque</h3>
+        <p>No <b>＋</b> ou na Folha, <b>Montar contracheque</b> abre todas as opções: horas extras 50%, 100% ou outro %, horas em feriado e domingo, adicional noturno (com hora reduzida), sobreaviso, DSR sobre as variáveis, insalubridade, periculosidade, comissões, prêmio, salário-família, férias com 1/3 e abono, faltas, DSR perdido, atrasos, vale-transporte, pensão e outros descontos. O recibo aparece ao lado enquanto você preenche. Escolha <b>Outra pessoa</b> para fazer o seu próprio contracheque ou o de alguém fora do cadastro — ele fica em “Contracheques avulsos” na Folha e não entra nas guias das empresas.</p>
         <h3>Admissões</h3>
         <p>Em Pessoas, toque na admissão para abrir o checklist. Ao concluir, a pessoa vira Ativo e entra na folha. O eSocial (S-2200) vai até o dia anterior ao início.</p>
         <h3>Prazos</h3>
@@ -682,6 +735,7 @@ const TAB = {
   irrf: [[2428.80, 0, 0], [2826.65, .075, 182.16], [3751.05, .15, 394.16], [4664.68, .225, 675.49], [Infinity, .275, 908.73]],
   dependente: 189.59, simplificado: 607.20,
   redutorAte: 5000, redutorMax: 312.89, redutorFim: 7350, redutorA: 978.62, redutorB: .133145,
+  salarioFamilia: 67.54, sfLimite: 1980.38, // salário-família 2026 (art. 4º da mesma portaria)
 };
 
 /* Etapas do fechamento de cada empresa na competência */
@@ -789,7 +843,7 @@ function calcIrrf(bruto, inss, dep = 0) {
 }
 /* natureza do item: INSS, IRRF e adiantamento do 13º são reconhecidos pela descrição */
 const natDe = it => it.t !== "D" ? "" : /\bIRRF\b|IMPOSTO DE RENDA/i.test(it.desc) ? "irrf" : /\bINSS\b/i.test(it.desc) ? "inss" : /ADIANT.*13/i.test(it.desc) ? "adiant13" : "";
-const incide = it => it.t === "V" && !/SAL[AÁ]RIO[- ]FAM|REEMBOLSO|AJUDA DE CUSTO|DI[AÁ]RIA/i.test(it.desc);
+const incide = it => it.t === "V" && !it.ni && !/SAL[AÁ]RIO[- ]FAM|REEMBOLSO|AJUDA DE CUSTO|DI[AÁ]RIA/i.test(it.desc);
 
 let db;
 const empPorId = id => db.empresas.find(e => e.id === id);
@@ -797,14 +851,16 @@ const pessoaPorId = id => db.pessoas.find(p => p.id === id);
 const ativaNa = (p, comp) => !!p.admissao && p.admissao <= fimMes(comp) && !(p.demissao && p.demissao < comp + "-01");
 
 function calcHol(h) {
-  const p = pessoaPorId(h.pessoaId) || {}, e = empPorId(p.empresaId) || {};
+  /* contracheque avulso (pessoa fora do cadastro) traz os dados da pessoa e da empresa nele mesmo */
+  const p = pessoaPorId(h.pessoaId) || h.avulso || {}, e = empPorId(p.empresaId) || (h.avulso ? {razao: h.avulso.razao || "", cnpj: h.avulso.cnpj || ""} : {});
   const itens = h.itens || [];
   const V = itens.filter(i => i.t === "V"), D = itens.filter(i => i.t === "D");
   const venc = soma(V, i => i.v), desc = soma(D, i => i.v);
   const inss = soma(D.filter(i => natDe(i) === "inss"), i => i.v), irrf = soma(D.filter(i => natDe(i) === "irrf"), i => i.v);
   const adiant = soma(D.filter(i => natDe(i) === "adiant13"), i => i.v);
   const estagio = p.vinculo === "Estágio", clt = p.vinculo === "CLT";
-  let baseInss = estagio ? 0 : soma(V.filter(incide), i => i.v);
+  /* faltas, DSR perdido e atrasos (marcados com red) reduzem a base do INSS e do FGTS */
+  let baseInss = estagio ? 0 : r2(Math.max(0, soma(V.filter(incide), i => i.v) - soma(D.filter(i => i.red), i => i.v)));
   let baseFgts = clt ? baseInss : 0;
   if (h.tipo === "13º 1ª parcela") baseInss = 0;
   if (h.tipo === "13º 2ª parcela") baseFgts = r2(Math.max(0, baseFgts - adiant));
@@ -1208,6 +1264,7 @@ const svg = {
   userplus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c1-4 4-6 8-6 1.7 0 3.2.4 4.4 1.1M19 14v6M16 17h6"/></svg>',
   empresa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>',
+  calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>',
   relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
 };
 const prog = (feito, total) => `<span class="prog-txt"><span class="prog"><i style="width:${total ? Math.round(feito / total * 100) : 0}%"></i></span>${feito}/${total}</span>`;
@@ -1257,6 +1314,7 @@ function abrirSheet() {
     falt.length
       ? {ic: svg.raio, dest: true, t: `Gerar a folha de ${mesNome(comp)}`, s: `${falt.length} contracheque${falt.length > 1 ? "s" : ""}: ${falt.map(p => primeiroNome(p.nome)).join(", ")}`, fn: () => { gerarFolha(empSel || null, comp, "Mensal"); irPara("folha"); }}
       : {ic: svg.folha, t: `Folha de ${mesNome(comp)}`, s: "Todos os contracheques já foram lançados", fn: () => irPara("folha")},
+    {ic: svg.calc, dest: !falt.length, t: "Montar contracheque", s: "Horas extras, feriado, adicional noturno, faltas, VT… de um funcionário ou o seu", fn: () => montarHol(null, {pessoaId: (db.pessoas.find(p => (!empSel || p.empresaId === empSel) && ativaNa(p, comp)) || {}).id || "", competencia: comp, tipo: "Mensal"})},
     {ic: svg.folha, t: "Novo contracheque", s: "Férias, rescisão, 13º ou um ajuste avulso", fn: () => formHol(null, {pessoaId: (db.pessoas.find(p => (!empSel || p.empresaId === empSel) && ativaNa(p, comp)) || {}).id || "", competencia: comp, tipo: "Mensal", itens: [], obs: ""})},
     {ic: svg.userplus, t: "Nova admissão", s: "Checklist de documentos, eSocial e experiência", fn: () => formPessoa(null, {situacao: "Em admissão"})},
     {ic: svg.user, t: "Funcionário ou sócio", s: "Quem já trabalha: CLT, pró-labore ou estágio" + (emp ? " · " + nomeEmp(emp) : ""), fn: () => formPessoa(null)},
@@ -1331,7 +1389,7 @@ function renderInicio() {
   $("#ppBt").onclick = pp.fn;
   if (pp.bt2) $("#ppBt2").onclick = pp.fn2;
 
-  const hols = db.holerites.filter(h => h.competencia === comp).map(calcHol).filter(h => !emp || h.p.empresaId === emp);
+  const hols = db.holerites.filter(h => h.competencia === comp && !h.avulso).map(calcHol).filter(h => !emp || h.p.empresaId === emp);
   const ativos = db.pessoas.filter(p => (!emp || p.empresaId === emp) && ativaNa(p, comp));
   const nClt = ativos.filter(p => p.vinculo === "CLT").length, nPl = ativos.filter(p => p.vinculo === "Pró-labore").length;
   const k = [
@@ -1385,6 +1443,7 @@ function renderFolha() {
       <span class="t"><b>${esc(x.p.nome)}</b><small>${esc(x.tipo === "Mensal" ? (x.p.vinculo === "Pró-labore" ? "Pró-labore" : x.p.cargo || x.p.vinculo) : x.tipo)} · bruto ${fmtR(x.venc)} · desc. ${fmtR(x.desc)}${x.fgts ? " · FGTS " + fmtR(x.fgts) : ""}</small></span>
       <span class="d-acoes"><span class="d">${fmtR(x.liquido)}<small>líquido</small></span><button class="ib" title="Imprimir contracheque" data-imp="${x.id}">${svg.print}</button></span></li>`).join("")
       + faltam.map(p => `<li class="falta" data-gerar1="${p.id}"><span class="ava off">${iniciais(p.nome)}</span><span class="t"><b>${esc(p.nome)}</b><small>Contracheque de ${mesNome(comp)} ainda não lançado</small></span><button class="bt peq pri" data-gerar1="${p.id}">Gerar</button></li>`).join("")
+      + `<li class="add" data-montar="${e.id}"><span class="ava">${svg.calc}</span><span>Montar contracheque — horas extras, feriado, adicional noturno, faltas, VT…</span></li>`
       + `<li class="add" data-novohol="${e.id}"><span class="ava">${svg.plus}</span><span>Adicionar contracheque (férias, rescisão, avulso)</span></li>`;
     const segurados = soma(hols, x => x.inss), patronal = soma(hols, x => x.patronal), fgts = soma(hols, x => x.fgts);
     const f = fechamentoDe(e.id, comp) || {etapas: {}};
@@ -1412,11 +1471,15 @@ function renderFolha() {
         </div></details>
       </div>` : `<div class="vazio">Ninguém na folha desta empresa em ${mesNome(comp)}.${db.pessoas.some(p => p.empresaId === e.id && p.situacao === "Em admissão") ? ` <br>Há uma admissão em andamento — <a href="#pessoas">veja em Pessoas</a>.` : ""}</div>`}
     </div>`;
-  }).join("");
+  }).join("") + (empSel ? "" : painelAvulsos(comp));
   const F = $("#folhas");
+  $$("[data-montar]", F).forEach(b => b.onclick = () => {
+    const empId = b.dataset.montar;
+    montarHol(null, empId ? {pessoaId: (db.pessoas.find(p => p.empresaId === empId && ativaNa(p, comp)) || {}).id || "", competencia: comp, tipo: "Mensal"} : {avulso: {vinculo: "CLT"}, competencia: comp, tipo: "Mensal"});
+  });
   $$("[data-gerar]", F).forEach(b => b.onclick = () => gerarFolha(b.dataset.gerar, comp, b.dataset.tipo));
   $$("[data-gerar1]", F).forEach(b => b.onclick = ev => { ev.stopPropagation(); const p = pessoaPorId(b.dataset.gerar1); formHol(null, {pessoaId: p.id, competencia: comp, tipo: "Mensal", itens: gerarItens(p, comp, "Mensal") || [], obs: ""}); });
-  $$("li[data-hol]", F).forEach(li => li.onclick = () => formHol(li.dataset.hol));
+  $$("li[data-hol]", F).forEach(li => li.onclick = () => abrirHol(li.dataset.hol));
   $$("[data-imp]", F).forEach(b => b.onclick = ev => { ev.stopPropagation(); imprimirHolerites([b.dataset.imp]); });
   $$("[data-impemp]", F).forEach(b => b.onclick = () => imprimirHolerites(holOrdenados(db.holerites.filter(x => x.competencia === comp).map(calcHol).filter(x => x.p.empresaId === b.dataset.impemp)).reverse().map(x => x.id)));
   $$("[data-novohol]", F).forEach(b => b.onclick = () => formHol(null, {pessoaId: (db.pessoas.find(p => p.empresaId === b.dataset.novohol && ativaNa(p, comp)) || {}).id || "", competencia: comp, tipo: "Férias", itens: [], obs: ""}));
@@ -1464,6 +1527,7 @@ function formHol(id, base) {
       campo("Funcionário / sócio *", `<select id="hPes">${optP}</select>`, "c4") + campo("Competência *", `<input type="month" id="hComp" value="${esc(h.competencia)}">`, "c2") +
       campo("Tipo", `<select id="hTipo">${TIPOS.map(t => `<option ${t === h.tipo ? "selected" : ""}>${t}</option>`).join("")}</select>`, "c2") +
       `<div class="campo c4" style="justify-content:flex-end"><button type="button" class="bt esc" id="hAuto">↻ Calcular pelo cadastro</button><small class="dica">Refaz salário, insalubridade, INSS, IRRF (tabelas 2026). Férias e rescisão: lance os itens à mão.</small></div>` +
+      `<div class="campo c6 mt-chamada" id="hMontarBox"><button type="button" class="bt pri" id="hMontar">${svg.calc} Montar com horas extras, feriado, adicional noturno, faltas, VT…</button><small class="dica">Abre a tela com todas as opções. Os itens que não são calculados ali (férias, adiantamentos…) continuam como lançamentos livres.</small></div>` +
       `<div class="c6 itens-ed"><table><thead><tr><th class="w-cod">Cód.</th><th>Descrição</th><th class="w-ref">Referência</th><th class="w-t">Tipo</th><th class="w-v num">Valor</th><th class="w-x"></th></tr></thead><tbody id="hItens"></tbody></table>
         <div class="rodape"><button type="button" class="bt peq" id="hAdd">＋ Item</button><small class="dica">Descontos com “INSS” ou “IRRF” na descrição entram nas guias.</small></div></div>` +
       campo("Vencimentos", `<div class="ro" id="hVen"></div>`, "c2") + campo("Descontos", `<div class="ro" id="hDes"></div>`, "c2") + campo("Líquido", `<div class="ro total" id="hLiq"></div>`, "c2") +
@@ -1477,7 +1541,12 @@ function formHol(id, base) {
     aoAbrir: desenhar,
   });
   function lerItens() {
-    return $$("#hItens tr").map(tr => ({cod: $(".i-cod", tr).value.trim(), desc: $(".i-desc", tr).value.trim(), ref: $(".i-ref", tr).value.trim(), t: $(".i-t", tr).value, v: lerValor($(".i-v", tr).value)}));
+    /* mantém as marcas do item (ni = fora do INSS/FGTS, nir = fora do IRRF, red = reduz a base) */
+    return $$("#hItens tr").map(tr => {
+      const o = h.itens[+tr.dataset.i] || {}, x = {cod: $(".i-cod", tr).value.trim(), desc: $(".i-desc", tr).value.trim(), ref: $(".i-ref", tr).value.trim(), t: $(".i-t", tr).value, v: lerValor($(".i-v", tr).value)};
+      for (const f of ["ni", "nir", "red"]) if (o[f]) x[f] = true;
+      return x;
+    });
   }
   function desenhar() {
     $("#hItens").innerHTML = h.itens.map((it, i) => `<tr data-i="${i}"><td><input class="i-cod" value="${esc(it.cod)}"></td><td><input class="i-desc" value="${esc(it.desc)}" placeholder="Descrição"></td><td><input class="i-ref" value="${esc(it.ref)}"></td>
@@ -1505,6 +1574,12 @@ function formHol(id, base) {
     h.itens = it; desenhar();
   };
   ["#hPes", "#hTipo"].forEach(s => $(s).addEventListener("input", totais));
+  const verMontar = () => { $("#hMontarBox").hidden = !MT_TIPOS.includes($("#hTipo").value); };
+  $("#hTipo").addEventListener("input", verMontar); verMontar();
+  $("#hMontar").onclick = () => {
+    const its = ($$("#hItens tr[data-i]").length ? lerItens() : []).filter(i => (i.desc || i.v) && !isNaN(i.v));
+    montarHol(id, {pessoaId: $("#hPes").value, competencia: $("#hComp").value, tipo: $("#hTipo").value, itens: its, obs: $("#hObs").value.trim()});
+  };
   function salvar() {
     $$(".campo", $("#mCorpo")).forEach(c => { c.classList.remove("invalido"); $(".erro", c).textContent = ""; });
     const pes = $("#hPes"), comp = $("#hComp");
@@ -1517,17 +1592,19 @@ function formHol(id, base) {
     const dados = {pessoaId: pes.value, competencia: comp.value, tipo: $("#hTipo").value, itens, obs: $("#hObs").value.trim()};
     const dup = db.holerites.find(x => x.id !== id && x.pessoaId === dados.pessoaId && x.competencia === dados.competencia && x.tipo === dados.tipo);
     if (dup && !confirm(`Já existe um contracheque ${dados.tipo} de ${pessoaPorId(dados.pessoaId).nome} em ${fmtC(dados.competencia)}. Salvar outro mesmo assim?`)) return false;
-    if (orig) mudar(() => Object.assign(orig, dados), "Contracheque atualizado.", true);
+    /* itens mudados à mão: o contracheque deixa de ser refeito pela tela "Montar" */
+    if (orig) mudar(() => { if (orig.montagem && estavel(orig.itens) !== estavel(itens)) { delete orig.montagem; delete orig.irInfo; } Object.assign(orig, dados); }, "Contracheque atualizado.", true);
     else { id = uid(); mudar(() => db.holerites.push({id, ...dados}), "Contracheque incluído.", true); }
     fecharModal();
     return true;
   }
 }
+const abrirHol = id => { const h = db.holerites.find(x => x.id === id); if (!h) return; (h.montagem || h.avulso ? montarHol : formHol)(id); };
 
 /* ===== Impressão do contracheque (duas vias) ===== */
 function viaHtml(h) {
-  const p = h.p, e = h.e, sal = +p.salario || 0;
-  const ir = calcIrrf(h.baseInss, h.inss, +p.dependentes || 0);
+  const p = h.p, e = h.e, sal = h.montagem ? +h.montagem.sal || 0 : +p.salario || 0;
+  const ir = h.irInfo || calcIrrf(h.baseInss, h.inss, +p.dependentes || 0);
   const itens = h.itens.map(i => `<tr><td>${esc(i.cod)}</td><td>${esc(i.desc)}</td><td style="text-align:right">${esc(i.ref)}</td><td class="num">${i.t === "V" ? fmtN(i.v) : ""}</td><td class="num">${i.t === "D" ? fmtN(i.v) : ""}</td></tr>`).join("");
   const vazias = Array(Math.max(0, 7 - h.itens.length)).fill(`<tr><td></td><td></td><td></td><td></td><td></td></tr>`).join("");
   return `<div class="via">
@@ -1551,6 +1628,345 @@ function imprimirHolerites(ids) {
   const limpar = () => { document.body.classList.remove("imp-holerite"); window.removeEventListener("afterprint", limpar); };
   window.addEventListener("afterprint", limpar);
   setTimeout(() => { window.print(); setTimeout(limpar, 1500); }, 50);
+}
+
+/* ===== Montar contracheque: todas as opções =====
+   Horas extras (50%, 100% e outro %), feriado e domingo trabalhados, adicional noturno com hora reduzida,
+   sobreaviso, DSR sobre variáveis, insalubridade, periculosidade, comissões, prêmios, salário-família,
+   férias com 1/3 e abono, faltas, DSR perdido, atrasos, vale-transporte, pensão e demais descontos.
+   Serve para quem está no cadastro e para uma pessoa avulsa (por exemplo, o seu próprio contracheque).
+   O que foi preenchido fica guardado no contracheque (campo "montagem") para reabrir e ajustar depois. */
+const MT_TIPOS = ["Mensal", "Férias"];
+const MT_AUTO = /^(SAL[AÁ]RIO BASE|BOLSA-AUX[IÍ]LIO|PR[OÓ]-LABORE|INSALUBRIDADE|INSS|INSS PR[OÓ]-LABORE|IRRF)$/i;
+const NI = {ni: true, nir: true};
+function lerHoras(s) {
+  s = String(s ?? "").trim();
+  if (!s) return 0;
+  const m = s.match(/^(\d+)\s*[:hH]\s*(\d{1,2})?$/);
+  if (m) return +m[1] + (+m[2] || 0) / 60;
+  return lerValor(s);
+}
+const fmtH = h => { const t = Math.round((+h || 0) * 60); return Math.floor(t / 60) + ":" + pad(t % 60); };
+const pctTxt = n => dec.format(+n || 0).replace(/,00$/, "") + "%";
+const numTxt = n => String(Math.round((+n || 0) * 1e4) / 1e4).replace(".", ",");
+function horasJornada(j) {
+  const n = lerHoras(String(j ?? "").replace(/\s*(h|horas).*$/i, ""));
+  return !(n > 0) ? 220 : n <= 60 ? n * 5 : n; // "44" semanais → 220 mensais
+}
+/* dias úteis (seg a sáb) e dias de repouso (domingos e feriados) do mês, para o DSR */
+function diasDoMes(comp, locais = 0) {
+  if (!/^\d{4}-\d{2}$/.test(comp || "")) return {uteis: 25, dsr: 5, fer: []};
+  let d = comp + "-01", uteis = 0, rep = 0; const fer = [];
+  while (d.slice(0, 7) === comp) { if (ehFeriado(d)) fer.push(d); if (diaSemana(d) === 0 || ehFeriado(d)) rep++; else uteis++; d = addDias(d, 1); }
+  locais = Math.max(0, Math.min(uteis - 1, Math.round(+locais || 0)));
+  return {uteis: uteis - locais, dsr: rep + locais, fer};
+}
+function irrfDed(trib, ded) {
+  const base = r2(Math.max(0, trib - Math.max(ded, TAB.simplificado)));
+  const f = TAB.irrf.find(([lim]) => base <= lim);
+  const imposto = Math.max(0, base * f[1] - f[2]);
+  const red = trib <= TAB.redutorAte ? TAB.redutorMax : trib <= TAB.redutorFim ? TAB.redutorA - TAB.redutorB * trib : 0;
+  return {base, aliquota: f[1], valor: r2(Math.max(0, imposto - Math.min(imposto, Math.max(0, red))))};
+}
+function mtDiasSal(p, comp) {
+  if (!p || !p.admissao || !/^\d{4}-\d{2}$/.test(comp || "")) return 30;
+  const dm = +fimMes(comp).slice(8), ini = p.admissao.slice(0, 7) === comp ? +p.admissao.slice(8) : 1;
+  const fim = p.demissao && p.demissao.slice(0, 7) === comp ? +p.demissao.slice(8) : dm;
+  return ini === 1 && fim === dm ? 30 : Math.max(0, Math.min(30, fim - ini + 1));
+}
+const mtDoCadastro = (p, comp) => ({sal: +(p || {}).salario || 0, jornada: horasJornada((p || {}).jornada), diasSal: mtDiasSal(p, comp), dep: +(p || {}).dependentes || 0, insalPct: +(p || {}).insalubridade || 0});
+function mtPadrao(p, comp, tipo) {
+  const dm = diasDoMes(comp);
+  return {modo: "cadastro", pessoaId: p ? p.id : "", avulso: {vinculo: "CLT"}, competencia: comp, tipo: tipo === "Férias" ? "Férias" : "Mensal",
+    ...mtDoCadastro(p, comp), peric: false, feriadosLocais: 0, diasUteis: dm.uteis, diasDsr: dm.dsr, dsrAuto: true,
+    hxPct: 60, feriadoPct: 100, domingoPct: 100, noturnoPct: 20, reduzida: true, cotaSF: TAB.salarioFamilia, vt: false,
+    ferDias: 30, abonoDias: 0, extras: [], obs: ""};
+}
+const mtVinculo = m => m.modo === "avulso" ? (m.avulso || {}).vinculo || "CLT" : (pessoaPorId(m.pessoaId) || {}).vinculo || "CLT";
+const mtAvulso = m => ({...m.avulso, nome: (m.avulso.nome || "").trim(), salario: +m.sal || 0, dependentes: +m.dep || 0});
+
+/* calcula os itens do contracheque a partir do que foi preenchido */
+function calcMontagem(m) {
+  const N = k => Math.max(0, +m[k] || 0);
+  const vinc = mtVinculo(m), clt = vinc === "CLT", pl = vinc === "Pró-labore", est = vinc === "Estágio";
+  const ferias = clt && m.tipo === "Férias";
+  const prov = [], desc = [];
+  const P = (cod, d, ref, v, x) => { v = r2(v); if (v > 0) prov.push({cod, desc: d, ref, t: "V", v, ...(x || {})}); return v > 0 ? v : 0; };
+  const D = (cod, d, ref, v, x) => { v = r2(v); if (v > 0) desc.push({cod, desc: d, ref, t: "D", v, ...(x || {})}); return v > 0 ? v : 0; };
+  const sal = N("sal"), jor = N("jornada") || 220;
+  const dias = m.diasSal === "" || m.diasSal == null || isNaN(+m.diasSal) ? 30 : Math.min(30, N("diasSal")), prop = dias / 30;
+  const insalPct = clt ? N("insalPct") : 0;
+  const insal = r2(TAB.salarioMinimo * insalPct / 100), peric = clt && m.peric ? r2(sal * .30) : 0;
+  const vh = (sal + insal + peric) / jor, diaria = (sal + insal + peric) / 30;
+  const uteis = N("diasUteis") || 1, dsr = N("diasDsr");
+  let red = 0, vari = 0;
+  if (ferias) {
+    const fd = Math.min(30, N("ferDias")), ab = Math.min(10, N("abonoDias")), med = N("ferMedias");
+    const f = P("060", "FÉRIAS", fd + " dias", sal / 30 * fd)
+      + P("064", "ADICIONAL DE INSALUBRIDADE S/ FÉRIAS", pctTxt(insalPct), insal / 30 * fd)
+      + P("065", "ADICIONAL DE PERICULOSIDADE S/ FÉRIAS", "30%", peric / 30 * fd)
+      + P("066", "MÉDIA DE VARIÁVEIS S/ FÉRIAS", "", med / 30 * fd);
+    P("061", "1/3 CONSTITUCIONAL S/ FÉRIAS", "", f / 3);
+    const a = P("062", "ABONO PECUNIÁRIO", ab + " dias", (sal + insal + peric + med) / 30 * ab, NI);
+    P("063", "1/3 S/ ABONO PECUNIÁRIO", "", a / 3, NI);
+  } else {
+    P(pl ? "9380" : "001", pl ? "PRÓ-LABORE" : est ? "BOLSA-AUXÍLIO" : "SALÁRIO BASE", dias === 30 ? (clt ? fmtH(jor) : "30 dias") : Math.round(dias) + " dias", sal * prop);
+    if (clt) {
+      P("012", "INSALUBRIDADE", pctTxt(insalPct), insal * prop);
+      P("013", "PERICULOSIDADE", "30%", peric * prop);
+      const he = (cod, d, h, pct) => { vari += P(cod, d, fmtH(h), vh * (1 + pct / 100) * h); };
+      he("150", "HORAS EXTRAS 50%", N("h50"), 50);
+      he("151", "HORAS EXTRAS " + pctTxt(N("hxPct")), N("hx"), N("hxPct"));
+      he("200", "HORAS EXTRAS 100%", N("h100"), 100);
+      he("210", "FERIADO TRABALHADO " + pctTxt(N("feriadoPct")), N("feriado"), N("feriadoPct"));
+      he("211", "DOMINGO TRABALHADO " + pctTxt(N("domingoPct")), N("domingo"), N("domingoPct"));
+      const hn = m.reduzida ? N("noturno") * 60 / 52.5 : N("noturno");
+      vari += P("250", "ADICIONAL NOTURNO " + pctTxt(N("noturnoPct")), fmtH(hn), vh * N("noturnoPct") / 100 * hn);
+      vari += P("260", "HORAS DE SOBREAVISO", fmtH(N("sobreaviso")), vh / 3 * N("sobreaviso"));
+      vari += P("300", "COMISSÕES", "", N("comissoes"));
+      if (m.dsrAuto && vari) P("220", "DSR S/ HORAS EXTRAS E VARIÁVEIS", dsr + "/" + uteis, vari / uteis * dsr);
+      P("310", "GRATIFICAÇÃO DE FUNÇÃO", "", N("gratif"));
+      P("311", "QUEBRA DE CAIXA", "", N("quebraCaixa"));
+    }
+    if (!pl) P("320", "PRÊMIO", "", N("premio"), {ni: true});
+    P("330", "AJUDA DE CUSTO", "", N("ajudaCusto"), NI);
+    P("331", "DIÁRIAS DE VIAGEM", "", N("diarias"), NI);
+    if (!pl) {
+      red += D("400", "FALTAS", N("faltas") + (N("faltas") === 1 ? " dia" : " dias"), diaria * N("faltas"), {red: true});
+      red += D("401", "DSR S/ FALTAS", N("dsrPerdido") + (N("dsrPerdido") === 1 ? " dia" : " dias"), diaria * N("dsrPerdido"), {red: true});
+      red += D("402", "ATRASOS", fmtH(N("atrasos")), vh * N("atrasos"), {red: true});
+    }
+  }
+  for (const x of m.extras || []) if (x.t !== "D") P(x.cod || "390", x.desc || "OUTROS PROVENTOS", x.ref || "", +x.v || 0, {...(x.inc === false ? {ni: true} : {}), ...(x.ir === false ? {nir: true} : {})});
+  const foraIr = i => i.nir || /SAL[AÁ]RIO[- ]FAM|AJUDA DE CUSTO|DI[AÁ]RIA|REEMBOLSO/i.test(i.desc);
+  const baseInss = est ? 0 : r2(Math.max(0, soma(prov.filter(incide), i => i.v) - red));
+  const trib = r2(Math.max(0, soma(prov.filter(i => !foraIr(i)), i => i.v) - red));
+  let avisoSf = "";
+  if (clt && !ferias && N("filhos")) {
+    if (baseInss <= TAB.sfLimite) P("350", "SALÁRIO-FAMÍLIA", N("filhos") + (N("filhos") === 1 ? " cota" : " cotas"), N("filhos") * (N("cotaSF") || TAB.salarioFamilia) * prop, NI);
+    else avisoSf = `Salário-família: a remuneração (${fmtR(baseInss)}) passa de ${fmtR(TAB.sfLimite)}, por isso não entra.`;
+  }
+  let inss = 0;
+  if (clt) { inss = inssEmpregado(baseInss); D("903", "INSS", baseInss ? fmtPct(inss / baseInss) : "", inss); }
+  else if (pl) { inss = r2(Math.min(baseInss, TAB.teto) * TAB.proLabore); D("843", "INSS PRÓ-LABORE", "11,00%", inss); }
+  const pensao = N("pensaoPct") ? r2(Math.max(0, trib - inss) * N("pensaoPct") / 100) : N("pensaoValor");
+  const ir = irrfDed(trib, inss + N("dep") * TAB.dependente + pensao);
+  D("904", "IRRF", ir.valor ? fmtPct(ir.aliquota) : "", ir.valor);
+  D("410", "PENSÃO ALIMENTÍCIA", N("pensaoPct") ? pctTxt(N("pensaoPct")) : "", pensao);
+  D("420", "ADIANTAMENTO SALARIAL", "", N("adiant"));
+  if (clt && !ferias && m.vt) { const seis = r2(sal * prop * .06); D("430", "VALE-TRANSPORTE", "6,00%", N("vtCusto") ? Math.min(seis, N("vtCusto")) : seis); }
+  D("431", "VALE-REFEIÇÃO / ALIMENTAÇÃO", "", N("vr"));
+  D("432", "PLANO DE SAÚDE", "", N("saude"));
+  D("433", "PLANO ODONTOLÓGICO", "", N("odonto"));
+  D("434", "SEGURO DE VIDA", "", N("seguro"));
+  D("435", "EMPRÉSTIMO CONSIGNADO", "", N("consignado"));
+  D("436", "CONTRIBUIÇÃO SINDICAL / ASSISTENCIAL", "", N("sindical"));
+  D("437", "CONVÊNIO FARMÁCIA", "", N("farmacia"));
+  for (const x of m.extras || []) if (x.t === "D") D(x.cod || "490", x.desc || "OUTROS DESCONTOS", x.ref || "", +x.v || 0);
+  return {itens: [...prov, ...desc], ir, info: {vinc, clt, pl, est, ferias, vh, jor, uteis, dsr, vari, baseInss, trib, inss, pensao, avisoSf}};
+}
+
+function montarHol(id, base) {
+  const orig = id ? db.holerites.find(x => x.id === id) : null;
+  let m;
+  if (!base && orig && orig.montagem) m = JSON.parse(JSON.stringify(orig.montagem));
+  else {
+    const b = base || orig || {};
+    const comp = /^\d{4}-\d{2}$/.test(b.competencia || "") ? b.competencia : compSel;
+    const p = pessoaPorId(b.pessoaId);
+    m = mtPadrao(p, comp, b.tipo);
+    if (b.avulso) { m.modo = "avulso"; m.avulso = {vinculo: "CLT", ...b.avulso}; if (b.avulso.salario) m.sal = +b.avulso.salario; }
+    else if (!p && !db.pessoas.length) m.modo = "avulso";
+    /* veio de um contracheque já lançado: o que não é calculado aqui vira lançamento livre (nada se perde) */
+    const its = b.itens || [];
+    if (its.length) {
+      const ferias = m.tipo === "Férias";
+      m.extras = its.filter(i => ferias ? !/^(INSS|IRRF|INSS PR[OÓ]-LABORE)$/i.test(i.desc) : !MT_AUTO.test(i.desc))
+        .map(i => ({cod: i.cod || "", desc: i.desc, ref: i.ref || "", t: i.t, v: +i.v || 0, inc: !i.ni, ir: !i.nir}));
+      if (ferias) m.ferDias = 0;
+      const sb = !ferias && its.find(i => /^(SAL[AÁ]RIO BASE|BOLSA-AUX[IÍ]LIO|PR[OÓ]-LABORE)$/i.test(i.desc));
+      /* dias de salário que reproduzem o valor já lançado (ex.: 15 dias de um mês de 31 = 14,5161) */
+      if (sb && m.sal) { const d = String(sb.ref || "").match(/^(\d+)\s*dias?$/i); m.diasSal = d && Math.abs(sb.v - m.sal * d[1] / 30) < .01 ? +d[1] : Math.abs(sb.v - m.sal * m.diasSal / 30) < .01 ? m.diasSal : Math.round(sb.v / m.sal * 30 * 1e4) / 1e4; }
+    }
+    m.obs = b.obs || "";
+  }
+  m.extras = m.extras || []; m.avulso = m.avulso || {vinculo: "CLT"};
+
+  const optP = `<option value="">Selecione…</option>` + empOrdenadas().map(e => {
+    const ps = db.pessoas.filter(p => p.empresaId === e.id).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    return ps.length ? `<optgroup label="${esc(nomeEmp(e))}">${ps.map(p => `<option value="${p.id}">${esc(p.nome)}${p.situacao === "Desligado" ? " (desligado)" : ""}</option>`).join("")}</optgroup>` : "";
+  }).join("");
+  const S = (so, html) => so ? html.replace(/^<label class="campo/, `<label data-so="${so}" class="campo`) : html;
+  const num = (k, rot, cls = "c2", dica = "", tp = "v", so = "") => S(so, campo(rot, `<input data-k="${k}" data-tp="${tp}" inputmode="decimal" autocomplete="off" placeholder="${tp === "h" ? "0:00" : tp === "n" ? "0" : "0,00"}">`, cls, dica));
+  const txt = (k, rot, cls = "c2", extra = "", so = "") => S(so, campo(rot, `<input data-k="${k}" data-tp="t" autocomplete="off" ${extra}>`, cls));
+  const chk = (k, rot, cls = "c2", so = "") => `<label class="mt-chk ${cls}" ${so ? `data-so="${so}"` : ""}><input type="checkbox" data-k="${k}" data-tp="b"><span>${rot}</span></label>`;
+  const sec = (tit, so, corpo, aberto = true) => `<details class="mt-sec" ${aberto ? "open" : ""} ${so ? `data-so="${so}"` : ""}><summary>${tit}</summary><div class="mt-g">${corpo}</div></details>`;
+  const H = "horas — ex.: 10:30";
+
+  abrirModal({
+    sobre: "C O N T R A C H E Q U E", titulo: orig ? "Ajustar contracheque" : "Montar contracheque",
+    corpo: `<div class="mt" id="mt"><div class="mt-form">
+      <div class="mt-barra" id="mtBarra"></div>
+      ${sec("1. De quem e de quando", "",
+        `<div class="mt-modo c6"><label><input type="radio" name="mtModo" value="cadastro"> Funcionário ou sócio cadastrado</label><label><input type="radio" name="mtModo" value="avulso"> Outra pessoa (ex.: o seu próprio)</label></div>` +
+        S("cadastro", campo("Pessoa *", `<select data-k="pessoaId" data-tp="t" id="mtPes">${optP}</select>`, "c4")) +
+        `<div class="c2 mt-info" data-so="cadastro" id="mtVinc"></div>` +
+        txt("avulso.nome", "Nome *", "c4", 'id="mtNome"', "avulso") +
+        S("avulso", campo("Vínculo", `<select data-k="avulso.vinculo" data-tp="t">${VINCULOS.map(v => `<option>${v}</option>`).join("")}</select>`, "c2")) +
+        txt("avulso.cpf", "CPF", "c2", 'inputmode="numeric"', "avulso") + txt("avulso.cargo", "Cargo", "c2", "", "avulso") + txt("avulso.cbo", "CBO", "c1", 'inputmode="numeric"', "avulso") + txt("avulso.codigo", "Matrícula", "c1", "", "avulso") +
+        txt("avulso.admissao", "Admissão", "c2", 'type="date"', "avulso") + txt("avulso.razao", "Empresa (razão social)", "c2", "", "avulso") + txt("avulso.cnpj", "CNPJ", "c2", 'inputmode="numeric"', "avulso") +
+        campo("Competência *", `<input type="month" data-k="competencia" data-tp="t" id="mtComp">`, "c2") +
+        campo("Tipo", `<select data-k="tipo" data-tp="t" id="mtTipo">${MT_TIPOS.map(t => `<option>${t}</option>`).join("")}</select>`, "c2", "13º e rescisão: use Novo contracheque") +
+        `<div class="c2 mt-info" id="mtTipoInfo"></div>`)}
+      ${sec("2. Salário e jornada", "",
+        num("sal", "Salário base", "c2", "", "v") + num("jornada", "Horas por mês", "c1", "220, 200, 180…", "n", "clt") + num("diasSal", "Dias de salário", "c1", "30 = mês cheio", "n", "mensal") + num("dep", "Dependentes IR", "c2", "", "n") +
+        S("clt", campo("Insalubridade", `<select data-k="insalPct" data-tp="n"><option value="0">Não tem</option><option value="10">Grau mínimo — 10%</option><option value="20">Grau médio — 20%</option><option value="40">Grau máximo — 40%</option></select>`, "c2", "sobre o salário mínimo")) +
+        chk("peric", "Periculosidade (30% do salário)", "c2", "clt") +
+        num("diasUteis", "Dias úteis no mês", "c1", "", "n", "clt mensal") + num("diasDsr", "Domingos e feriados", "c1", "", "n", "clt mensal") +
+        num("feriadosLocais", "Feriados da cidade/estado", "c2", "dias úteis que foram feriado local", "n", "clt mensal") +
+        `<div class="c4 mt-info" data-so="clt mensal" id="mtFer"></div>`)}
+      ${sec("3. Horas extras, feriados e adicionais", "clt mensal",
+        num("h50", "Horas extras 50%", "c2", H, "h") + num("h100", "Horas extras 100%", "c2", H, "h") + num("hx", "Horas extras (outro %)", "c1", "", "h") + num("hxPct", "% dessa extra", "c1", "", "n") +
+        num("feriado", "Horas trabalhadas em feriado", "c2", "sem folga compensatória", "h") + num("feriadoPct", "% do feriado", "c1", "100% = em dobro", "n") +
+        num("domingo", "Horas em domingo (sem folga)", "c2", "", "h") + num("domingoPct", "% do domingo", "c1", "", "n") +
+        num("noturno", "Horas noturnas (22h às 5h)", "c2", "horas de relógio", "h") + num("noturnoPct", "% noturno", "c1", "lei: 20%", "n") +
+        chk("reduzida", "Hora noturna reduzida (52min30s)", "c3") +
+        num("sobreaviso", "Horas de sobreaviso", "c2", "pagas a 1/3 da hora", "h") +
+        chk("dsrAuto", "Calcular o DSR sobre horas extras, feriados, noturno, sobreaviso e comissões", "c4") +
+        `<div class="c6 mt-memo" id="mtMemo"></div>`)}
+      ${sec("4. Outros proventos", "mensal",
+        num("comissoes", "Comissões", "c2", "", "v", "clt") + num("gratif", "Gratificação de função", "c2", "", "v", "clt") + num("quebraCaixa", "Quebra de caixa", "c2", "", "v", "clt") +
+        num("premio", "Prêmio", "c2", "não entra no INSS/FGTS; entra no IR", "v", "naopl") + num("ajudaCusto", "Ajuda de custo", "c2", "sem INSS, FGTS e IR") + num("diarias", "Diárias de viagem", "c2", "sem INSS, FGTS e IR") +
+        num("filhos", "Filhos até 14 anos", "c2", "para o salário-família", "n", "clt") + num("cotaSF", "Valor da cota", "c2", "2026: R$ 67,54", "v", "clt") + `<div class="c2 mt-info" data-so="clt" id="mtSf"></div>`)}
+      ${sec("4. Férias", "ferias",
+        num("ferDias", "Dias de férias", "c2", "", "n") + num("abonoDias", "Dias vendidos (abono)", "c2", "até 10 — sem INSS e IR", "n") + num("ferMedias", "Média de variáveis", "c2", "média mensal de extras/comissões dos últimos 12 meses") +
+        `<div class="c6 mt-info">O pagamento das férias vai até 2 dias antes do início. INSS e IRRF calculados neste recibo; no mês, o eSocial soma com a folha mensal.</div>`)}
+      ${sec("5. Descontos", "",
+        num("faltas", "Faltas", "c1", "dias", "n", "naopl mensal") + num("dsrPerdido", "DSR perdido", "c1", "dias", "n", "naopl mensal") + num("atrasos", "Atrasos e saídas", "c2", H, "h", "naopl mensal") +
+        num("adiant", "Adiantamento (vale)", "c2", "já pago no mês") +
+        chk("vt", "Vale-transporte (6% do salário)", "c2", "clt mensal") + num("vtCusto", "Custo das passagens no mês", "c2", "o desconto não passa disso", "v", "clt mensal") +
+        num("vr", "Vale-refeição / alimentação", "c2") + num("saude", "Plano de saúde", "c2") + num("odonto", "Plano odontológico", "c2") +
+        num("seguro", "Seguro de vida", "c2") + num("consignado", "Empréstimo consignado", "c2") + num("sindical", "Contribuição sindical", "c2") +
+        num("farmacia", "Convênio farmácia", "c2") + num("pensaoPct", "Pensão alimentícia %", "c2", "sobre o bruto menos INSS", "n") + num("pensaoValor", "ou pensão em valor fixo", "c2"))}
+      <details class="mt-sec" open><summary>6. Lançamentos livres</summary><div class="mt-g">
+        <div class="c6 itens-ed"><table><thead><tr><th>Descrição</th><th class="w-ref">Referência</th><th class="w-t">Tipo</th><th class="w-v num">Valor</th><th class="mt-wf">Entra em</th><th class="w-x"></th></tr></thead><tbody id="mtExtras"></tbody></table>
+        <div class="rodape"><button type="button" class="bt peq" id="mtAddX">＋ Lançamento</button><small class="dica">Qualquer outro provento ou desconto (bônus, reembolso, multa, devolução…).</small></div></div>
+        ${campo("Observações (sai no recibo)", `<textarea data-k="obs" data-tp="t" rows="2"></textarea>`, "c6")}
+      </div></details>
+    </div>
+    <div class="mt-prev"><div class="mt-res" id="mtRes"></div><div class="mt-via" id="mtVia"></div></div></div>`,
+    botoes: [
+      ...(orig ? [{t: "Excluir", fn: () => { fecharModal(); excluirHol(id); }}] : []),
+      ...(orig && !orig.avulso ? [{t: "Editar itens à mão", fn: () => { if (salvar()) formHol(id); }}] : []),
+      {t: "Cancelar", fn: fecharModal},
+      {t: "⎙ Imprimir", fn: () => { if (salvar()) imprimirHolerites([id]); }},
+      {t: "Salvar", cls: "pri", fn: () => salvar()},
+    ],
+  });
+  modal.classList.add("largo");
+  const root = $("#mt");
+  const getK = k => k.split(".").reduce((o, p) => (o || {})[p], m);
+  const setK = (k, v) => { const ps = k.split("."), u = ps.pop(); ps.reduce((o, p) => o[p] = o[p] || {}, m)[u] = v; };
+  function por(el) {
+    const v = getK(el.dataset.k), tp = el.dataset.tp;
+    if (tp === "b") el.checked = !!v;
+    else if (el.tagName === "SELECT") el.value = String(v ?? "");
+    else if (tp === "t") el.value = v ?? "";
+    else if (tp === "h") el.value = +v ? fmtH(v) : "";
+    else if (tp === "n") el.value = v === "" || v == null || (!+v && el.dataset.k !== "diasSal") ? "" : numTxt(v);
+    else el.value = +v ? fmtN(v) : "";
+  }
+  const porK = (...ks) => ks.forEach(k => { const el = $(`[data-k="${k}"]`, root); if (el) por(el); });
+  function preencher() { $$("input[name=mtModo]", root).forEach(r => r.checked = r.value === m.modo); $$("[data-k]", root).forEach(por); desenharX(); }
+  function ler() {
+    m.modo = ($("input[name=mtModo]:checked", root) || {}).value || "cadastro";
+    $$("[data-k]", root).forEach(el => {
+      const k = el.dataset.k, tp = el.dataset.tp;
+      if (tp === "b") return setK(k, el.checked);
+      if (tp === "t") return setK(k, el.value);
+      if ((k === "diasSal" || k === "jornada") && !el.value.trim()) return setK(k, "");
+      let v = tp === "h" ? lerHoras(el.value) : lerValor(el.value);
+      const ruim = isNaN(v) || v < 0, c = el.closest(".campo");
+      if (c) { c.classList.toggle("invalido", ruim); $(".erro", c).textContent = ruim ? (tp === "h" ? "Use horas, ex.: 8:30" : "Valor inválido") : ""; }
+      setK(k, ruim ? 0 : v);
+    });
+    m.extras = $$("#mtExtras tr[data-i]").map(tr => {
+      const o = m.extras[+tr.dataset.i] || {}, v = lerValor($(".x-v", tr).value);
+      return {cod: o.cod || "", desc: $(".x-desc", tr).value.trim(), ref: $(".x-ref", tr).value.trim(), t: $(".x-t", tr).value, v: isNaN(v) || v < 0 ? 0 : v, inc: $(".x-inc", tr).checked, ir: $(".x-ir", tr).checked};
+    });
+  }
+  function desenharX() {
+    $("#mtExtras").innerHTML = m.extras.map((x, i) => `<tr data-i="${i}"><td><input class="x-desc" value="${esc(x.desc)}" placeholder="Descrição"></td><td><input class="x-ref" value="${esc(x.ref)}" placeholder="Ref."></td>
+      <td><select class="x-t"><option value="V">Provento</option><option value="D" ${x.t === "D" ? "selected" : ""}>Desconto</option></select></td>
+      <td><input class="x-v num" inputmode="decimal" placeholder="0,00" value="${x.v ? fmtN(x.v) : ""}"></td>
+      <td class="mt-wf"><label title="Entra na base do INSS e do FGTS"><input type="checkbox" class="x-inc" ${x.inc !== false ? "checked" : ""}> INSS/FGTS</label><label title="Entra na base do IRRF"><input type="checkbox" class="x-ir" ${x.ir !== false ? "checked" : ""}> IR</label></td>
+      <td><button type="button" class="ib del" title="Remover" data-xrm="${i}">${svg.del}</button></td></tr>`).join("")
+      || `<tr><td colspan="6" class="vazio" style="padding:12px">Nenhum lançamento livre.</td></tr>`;
+    $$("[data-xrm]", root).forEach(b => b.onclick = () => { ler(); m.extras.splice(+b.dataset.xrm, 1); desenharX(); atualizar(); });
+  }
+  $("#mtAddX").onclick = () => { ler(); m.extras.push({desc: "", ref: "", t: "V", v: 0, inc: true, ir: true}); desenharX(); atualizar(); $$("#mtExtras .x-desc").pop().focus(); };
+  function atualizar() {
+    const c = calcMontagem(m), i = c.info;
+    const cd = {clt: i.clt, pl: i.pl, est: i.est, naopl: !i.pl, mensal: !i.ferias, ferias: i.ferias, avulso: m.modo === "avulso", cadastro: m.modo !== "avulso"};
+    $$("[data-so]", root).forEach(el => el.hidden = !el.dataset.so.split(" ").every(k => cd[k]));
+    const p = pessoaPorId(m.pessoaId);
+    $("#mtVinc").innerHTML = p ? `<b>${esc(p.vinculo || "")}</b> · ${esc(nomeEmp(empPorId(p.empresaId)))}${p.cargo ? " · " + esc(p.cargo) : ""}` : "";
+    $("#mtTipoInfo").textContent = m.tipo === "Férias" && !i.clt ? "Férias só para CLT — calculando como mensal." : "";
+    const dm = diasDoMes(m.competencia);
+    $("#mtFer").innerHTML = dm.fer.length ? `Feriados nacionais em ${mesNome(m.competencia)}: ${dm.fer.map(d => `<b>${fmtD(d).slice(0, 5)}</b> (${SEMANA[diaSemana(d)]})`).join(", ")}` : /^\d{4}-\d{2}$/.test(m.competencia || "") ? `Sem feriado nacional em ${mesNome(m.competencia)}.` : "";
+    $("#mtMemo").innerHTML = `Valor da hora: <b>${fmtR(i.vh)}</b> = (salário${+m.insalPct || m.peric ? " + adicionais" : ""}) ÷ ${numTxt(i.jor)} h · Hora 50%: ${fmtR(i.vh * 1.5)} · Hora 100%: ${fmtR(i.vh * 2)}` + (m.dsrAuto ? ` · DSR = variáveis ÷ ${i.uteis} dias úteis × ${i.dsr} domingos/feriados${i.vari ? " = " + fmtR(i.vari / i.uteis * i.dsr) : ""}` : "");
+    $("#mtSf").textContent = i.avisoSf || (+m.filhos ? "" : `Paga até ${fmtR(TAB.sfLimite)} de remuneração.`);
+    const h = calcHol({pessoaId: m.modo === "cadastro" ? m.pessoaId : "", ...(m.modo === "avulso" ? {avulso: mtAvulso(m)} : {}), competencia: m.competencia, tipo: m.tipo, itens: c.itens, obs: m.obs, montagem: m, irInfo: c.ir});
+    const avisos = [i.avisoSf, i.est ? "Estágio: sem INSS e sem FGTS." : "", i.pl ? "Pró-labore: INSS de 11% até o teto, sem FGTS." : ""].filter(Boolean);
+    $("#mtRes").innerHTML = `<div><small>Proventos</small><b>${fmtR(h.venc)}</b></div><div><small>Descontos</small><b>${fmtR(h.desc)}</b></div><div class="liq"><small>Líquido</small><b>${fmtR(h.liquido)}</b></div>
+      <div><small>Base INSS</small><b>${fmtR(h.baseInss)}</b></div><div><small>Base IRRF</small><b>${fmtR(c.ir.base)}</b></div><div><small>FGTS do mês</small><b>${fmtR(h.fgts)}</b></div>
+      ${avisos.length ? `<p class="mt-avisos">${avisos.map(esc).join("<br>")}</p>` : ""}`;
+    $("#mtBarra").innerHTML = `<span>Proventos <b>${fmtR(h.venc)}</b></span><span>Descontos <b>${fmtR(h.desc)}</b></span><span class="liq">Líquido <b>${fmtR(h.liquido)}</b></span>`;
+    $("#mtVia").innerHTML = c.itens.length ? viaHtml(h) : `<div class="vazio" style="padding:30px 10px">Preencha o salário ou algum valor para ver o contracheque aqui.</div>`;
+  }
+  root.addEventListener("input", ev => {
+    if (ev.target.closest("#mtExtras")) { ler(); atualizar(); return; }
+    const k = ev.target.dataset.k;
+    ler();
+    if (k === "pessoaId") { Object.assign(m, mtDoCadastro(pessoaPorId(m.pessoaId), m.competencia)); porK("sal", "jornada", "diasSal", "dep", "insalPct"); }
+    if ((k === "competencia" || k === "feriadosLocais") && /^\d{4}-\d{2}$/.test(m.competencia)) {
+      const dm = diasDoMes(m.competencia, m.feriadosLocais); m.diasUteis = dm.uteis; m.diasDsr = dm.dsr; porK("diasUteis", "diasDsr");
+      if (k === "competencia" && m.modo === "cadastro") { m.diasSal = mtDiasSal(pessoaPorId(m.pessoaId), m.competencia); porK("diasSal"); }
+    }
+    atualizar();
+  });
+  function salvar() {
+    ler();
+    $$(".campo", root).forEach(c => { if (c.querySelector("#mtPes,#mtNome,#mtComp")) { c.classList.remove("invalido"); $(".erro", c).textContent = ""; } });
+    if ($(".campo.invalido", root)) { toast("Há campo com valor inválido.", true); $(".campo.invalido input", root).focus(); return false; }
+    if (m.modo === "cadastro" && !erroEm($("#mtPes"), m.pessoaId ? "" : "Escolha a pessoa.")) return false;
+    if (m.modo === "avulso" && !erroEm($("#mtNome"), (m.avulso.nome || "").trim() ? "" : "Informe o nome.")) return false;
+    if (!erroEm($("#mtComp"), /^\d{4}-\d{2}$/.test(m.competencia || "") ? "" : "Informe a competência.")) return false;
+    const c = calcMontagem(m);
+    if (!c.itens.length) { toast("Nada a lançar: informe o salário ou algum valor.", true); return false; }
+    m.extras = m.extras.filter(x => x.desc || x.v);
+    const dados = {pessoaId: m.modo === "cadastro" ? m.pessoaId : "", competencia: m.competencia, tipo: m.tipo, itens: c.itens, obs: (m.obs || "").trim(), montagem: JSON.parse(JSON.stringify(m)), irInfo: c.ir};
+    if (m.modo === "avulso") dados.avulso = mtAvulso(m);
+    else {
+      const dup = db.holerites.find(x => x.id !== id && x.pessoaId === dados.pessoaId && x.competencia === dados.competencia && x.tipo === dados.tipo);
+      if (dup && !confirm(`Já existe um contracheque ${dados.tipo} de ${pessoaPorId(dados.pessoaId).nome} em ${fmtC(dados.competencia)}. Salvar outro mesmo assim?`)) return false;
+    }
+    if (orig) mudar(() => { delete orig.avulso; Object.assign(orig, dados); }, "Contracheque atualizado.", true);
+    else { id = uid(); mudar(() => db.holerites.push({id, ...dados}), "Contracheque salvo.", true); }
+    fecharModal();
+    return true;
+  }
+  preencher();
+  atualizar();
+}
+/* contracheques de pessoas fora do cadastro, na tela Folha */
+function painelAvulsos(comp) {
+  const avs = holOrdenados(db.holerites.filter(x => x.avulso && x.competencia === comp).map(calcHol));
+  return `<div class="painel"><div class="f-cab"><div><h2>Contracheques avulsos</h2><span class="sub">pessoas fora do cadastro — por exemplo, o seu próprio contracheque</span></div>
+    <div class="acoes"><button class="bt pri" data-montar="">${svg.calc} Montar contracheque</button></div></div>
+    ${avs.length ? `<ul class="lista">${avs.map(x => `<li data-hol="${x.id}"><span class="ava">${iniciais(x.p.nome)}</span><span class="t"><b>${esc(x.p.nome)}</b><small>${esc([x.e.razao, x.tipo === "Mensal" ? x.p.cargo || x.p.vinculo : x.tipo].filter(Boolean).join(" · "))} · bruto ${fmtR(x.venc)} · desc. ${fmtR(x.desc)}</small></span>
+      <span class="d-acoes"><span class="d">${fmtR(x.liquido)}<small>líquido</small></span><button class="ib" title="Imprimir contracheque" data-imp="${x.id}">${svg.print}</button></span></li>`).join("")}</ul>`
+      : `<div class="vazio">Nenhum contracheque avulso em ${mesNome(comp)}.</div>`}</div>`;
 }
 
 /* ===== Pessoas: admissões em andamento + equipe por empresa ===== */
@@ -1755,6 +2171,7 @@ function renderInstr() {
 /* ===== Modal, toast ===== */
 const modal = $("#modal");
 function abrirModal({sobre, titulo, corpo, botoes, aoAbrir}) {
+  modal.classList.remove("largo"); // só a tela "Montar contracheque" usa a janela larga
   $("#mSobre").textContent = sobre; $("#mTit").textContent = titulo;
   $("#mCorpo").innerHTML = corpo; $("#mPe").innerHTML = "";
   botoes.forEach(b => { const e = document.createElement("button"); e.type = "button"; e.className = "bt " + (b.cls || ""); e.textContent = b.t; e.onclick = b.fn; $("#mPe").appendChild(e); });
