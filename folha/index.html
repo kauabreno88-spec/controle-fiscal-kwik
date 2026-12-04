@@ -670,11 +670,11 @@ dialog.largo .m-corpo{display:block}
         <h3>Folha do mês</h3>
         <p><b>Gerar folha</b> monta os contracheques pelo cadastro com as tabelas de 2026. Toque no contracheque para ajustar faltas, horas extras e férias; ⎙ imprime em duas vias. Embaixo ficam as guias estimadas e o fechamento (eSocial, DCTFWeb, DARF, FGTS).</p>
         <h3>Montar contracheque</h3>
-        <p>No <b>＋</b> ou na Folha, <b>Montar contracheque</b> abre todas as opções: horas extras 50%, 100% ou outro %, horas em feriado e domingo, adicional noturno (com hora reduzida), sobreaviso, DSR sobre as variáveis, insalubridade, periculosidade, comissões, prêmio, salário-família, férias com 1/3 e abono, 13º salário (1ª e 2ª parcela, com médias e desconto da 1ª), faltas, DSR perdido, atrasos, vale-transporte, pensão e outros descontos. O recibo aparece ao lado enquanto você preenche. Escolha <b>Outra pessoa</b> para fazer o seu próprio contracheque ou o de alguém fora do cadastro — ele fica em “Contracheques avulsos” na Folha e não entra nas guias das empresas.</p>
+        <p>No <b>＋</b> ou na Folha, <b>Montar contracheque</b> abre todas as opções: horas extras 50%, 100% ou outro %, horas em feriado e domingo, adicional noturno (com hora reduzida), sobreaviso, DSR sobre as variáveis, insalubridade, periculosidade, comissões, prêmio, salário-família, férias com 1/3 e abono, 13º salário (1ª parcela, 2ª parcela com desconto da 1ª, ou integral de uma vez, com médias), faltas, DSR perdido, atrasos, vale-transporte, pensão e outros descontos. O recibo aparece ao lado enquanto você preenche. Escolha <b>Outra pessoa</b> para fazer o seu próprio contracheque ou o de alguém fora do cadastro — ele fica em “Contracheques avulsos” na Folha e não entra nas guias das empresas.</p>
         <h3>Admissões</h3>
         <p>Em Pessoas, toque na admissão para abrir o checklist. Ao concluir, a pessoa vira Ativo e entra na folha. O eSocial (S-2200) vai até o dia anterior ao início.</p>
         <h3>Prazos</h3>
-        <p>Salário até o 5º dia útil (sábado conta). eSocial e DCTFWeb até o dia 15. DARF do INSS e FGTS Digital até o dia 20 — em fim de semana ou feriado o app antecipa. 13º: 1ª parcela até 30/11 e 2ª até 20/12.</p>
+        <p>Salário até o 5º dia útil (sábado conta). eSocial e DCTFWeb até o dia 15. DARF do INSS e FGTS Digital até o dia 20 — em fim de semana ou feriado o app antecipa. 13º: 1ª parcela (ou integral, de uma vez) até 30/11 e 2ª até 20/12.</p>
         <h3>Onde ficam os dados</h3>
         <p>No arquivo <code>dados/kwik-folha.json</code> do repositório privado <b>KWIK-FOLHA-</b>. O app sincroniza ao abrir, ao salvar e ao voltar para ele; sem internet, guarda e envia depois. Pode usar o mesmo token do KWIK Fiscal, desde que ele também tenha acesso ao KWIK-FOLHA-.</p>
         <h3>Instalar no iPhone</h3>
@@ -725,7 +725,7 @@ const REGIMES = ["Simples Nacional","Lucro Presumido","Lucro Real","MEI"];
 const VINCULOS = ["CLT","Pró-labore","Estágio"];
 const SITUACOES = ["Ativo","Em admissão","Férias","Afastado","Desligado"];
 const SIT_CLS = {"Ativo":"s-pago","Em admissão":"s-av","Férias":"s-azul","Afastado":"s-sv","Desligado":"s-ve"};
-const TIPOS = ["Mensal","Férias","13º 1ª parcela","13º 2ª parcela","Rescisão"];
+const TIPOS = ["Mensal","Férias","13º 1ª parcela","13º 2ª parcela","13º integral","Rescisão"];
 const EXPERIENCIAS = ["45+45","30+60","90","Não"];
 
 /* Tabelas de 2026 — Portaria Interministerial MPS/MF nº 13/2026 (INSS) e Lei 15.270/2025 (IRRF) */
@@ -903,13 +903,17 @@ function gerarItens(p, comp, tipo) {
     if (insal && p.vinculo === "CLT") it.push({cod: "012", desc: "INSALUBRIDADE", ref: dec.format(+p.insalubridade) + "%", t: "V", v: r2(insal * dias / 30)});
   } else if (tipo.startsWith("13º")) {
     if (p.vinculo !== "CLT") return null;
-    const ano = comp.slice(0, 4), primeira = tipo === "13º 1ª parcela";
+    const ano = comp.slice(0, 4), primeira = tipo === "13º 1ª parcela", integral = tipo === "13º integral";
     const avos = avos13(p, ano, primeira ? 11 : 12);
     const total = r2((sal + insal) / 12 * avos);
     if (primeira) return [{cod: "041", desc: "13º SALÁRIO — 1ª PARCELA", ref: avos + "/12", t: "V", v: r2(total / 2)}];
-    it.push({cod: "042", desc: "13º SALÁRIO", ref: avos + "/12", t: "V", v: total});
-    const ant = db.holerites.find(h => h.pessoaId === p.id && h.tipo === "13º 1ª parcela" && h.competencia.slice(0, 4) === ano);
-    if (ant) it.push({cod: "043", desc: "ADIANTAMENTO 13º SALÁRIO", ref: "", t: "D", v: calcHol(ant).venc});
+    it.push({cod: "042", desc: integral ? "13º SALÁRIO INTEGRAL" : "13º SALÁRIO", ref: avos + "/12", t: "V", v: total});
+    /* 2ª parcela: desconta a 1ª parcela lançada; sem ela, a metade do 13º até novembro (o valor da 1ª parcela) */
+    if (!integral) {
+      const ant = db.holerites.find(h => h.pessoaId === p.id && h.tipo === "13º 1ª parcela" && h.competencia.slice(0, 4) === ano);
+      const a1 = Math.min(avos, avos13(p, ano, 11));
+      it.push({cod: "043", desc: "ADIANTAMENTO 13º SALÁRIO", ref: "", t: "D", v: ant ? calcHol(ant).venc : r2(r2((sal + insal) / 12 * a1) / 2)});
+    }
   } else return null;
   if (p.vinculo === "CLT") {
     const base = soma(it.filter(incide), i => i.v);
@@ -1342,7 +1346,7 @@ function alertasDe(comp, emp) {
   const anoH = h.slice(0, 4), mesH = h.slice(5, 7);
   if (mesH === "11" || mesH === "12") {
     const tipo13 = mesH === "11" ? "13º 1ª parcela" : "13º 2ª parcela", comp13 = anoH + "-" + mesH;
-    const sem = pessoas.filter(p => p.vinculo === "CLT" && ativaNa(p, comp13) && p.situacao !== "Em admissão" && !db.holerites.some(x => x.pessoaId === p.id && x.tipo === tipo13 && x.competencia.slice(0, 4) === anoH));
+    const sem = pessoas.filter(p => p.vinculo === "CLT" && ativaNa(p, comp13) && p.situacao !== "Em admissão" && !db.holerites.some(x => x.pessoaId === p.id && (x.tipo === tipo13 || x.tipo === "13º integral") && x.competencia.slice(0, 4) === anoH));
     if (sem.length) l.push({nv: "av", d: mesH === "11" ? "30/11" : "20/12", t: tipo13 + " não lançada", s: sem.map(p => primeiroNome(p.nome)).join(", ") + " · toque para abrir a folha de " + fmtC(comp13), fn: () => { compSel = comp13; irPara("folha"); }});
   }
   for (const p of pessoas) {
@@ -1499,7 +1503,8 @@ function alterarFechamento(empId, comp, fn) {
 }
 /* empId vazio = todas as empresas */
 function gerarFolha(empId, comp, tipo) {
-  const ps = db.pessoas.filter(p => (!empId || p.empresaId === empId) && ativaNa(p, comp) && !db.holerites.some(x => x.pessoaId === p.id && x.competencia === comp && x.tipo === tipo));
+  const ano = comp.slice(0, 4), parcela = tipo === "13º 1ª parcela" || tipo === "13º 2ª parcela";
+  const ps = db.pessoas.filter(p => (!empId || p.empresaId === empId) && ativaNa(p, comp) && !db.holerites.some(x => x.pessoaId === p.id && (x.competencia === comp && x.tipo === tipo || parcela && x.tipo === "13º integral" && x.competencia.slice(0, 4) === ano)));
   const novos = ps.map(p => ({p, itens: gerarItens(p, comp, tipo)})).filter(x => x.itens && x.itens.length);
   if (!novos.length) { toast(tipo === "Mensal" ? "Todos já têm contracheque nesta competência." : "Ninguém a gerar para " + tipo + ".", true); return; }
   const semSal = novos.filter(x => !(+x.p.salario)).map(x => x.p.nome);
@@ -1636,7 +1641,8 @@ function imprimirHolerites(ids) {
    férias com 1/3 e abono, faltas, DSR perdido, atrasos, vale-transporte, pensão e demais descontos.
    Serve para quem está no cadastro e para uma pessoa avulsa (por exemplo, o seu próprio contracheque).
    O que foi preenchido fica guardado no contracheque (campo "montagem") para reabrir e ajustar depois. */
-const MT_TIPOS = ["Mensal", "Férias", "13º 1ª parcela", "13º 2ª parcela"];
+const MT_TIPOS = ["Mensal", "Férias", "13º 1ª parcela", "13º 2ª parcela", "13º integral"];
+const MT_ROTULO = {"Mensal": "Mensal (salário)", "13º 1ª parcela": "13º salário — 1ª parcela", "13º 2ª parcela": "13º salário — 2ª parcela", "13º integral": "13º salário — integral (parcela única)"};
 const ehDecimo = t => /^13º/.test(t || "");
 const MT_AUTO = /^(SAL[AÁ]RIO BASE|BOLSA-AUX[IÍ]LIO|PR[OÓ]-LABORE|INSALUBRIDADE|INSS|INSS PR[OÓ]-LABORE|IRRF)$/i;
 const NI = {ni: true, nir: true};
@@ -1686,13 +1692,27 @@ function mtPadrao(p, comp, tipo) {
   return m;
 }
 /* 13º: meses (avos) pela admissão e a 1ª parcela já lançada no ano, para descontar na 2ª */
+const mtPessoa13 = m => m.modo === "avulso" ? {admissao: (m.avulso || {}).admissao || ""} : pessoaPorId(m.pessoaId);
+function mtPrimeira13(m) {
+  const ano = (m.competencia || "").slice(0, 4), nome = norm((m.avulso || {}).nome || "").trim();
+  return db.holerites.find(h => h.tipo === "13º 1ª parcela" && h.competencia.slice(0, 4) === ano && (m.modo === "avulso" ? h.avulso && nome && norm(h.avulso.nome) === nome : m.pessoaId && h.pessoaId === m.pessoaId));
+}
+/* sem 1ª parcela lançada, a 2ª desconta o que a 1ª teria pago: metade do 13º com os meses até novembro */
+function mtPrim13Estimada(m) {
+  const ano = (m.competencia || "").slice(0, 4), p = mtPessoa13(m);
+  const a = Math.min(12, Math.round(+m.avos13 || 0), p && p.admissao && /^\d{4}$/.test(ano) ? avos13(p, ano, 11) : 12);
+  const insal = r2(TAB.salarioMinimo * (+m.insalPct || 0) / 100), peric = m.peric ? r2(+m.sal * .3) : 0;
+  return r2((r2((+m.sal + insal + peric) / 12 * a) + r2((+m.med13 || 0) / 12 * a)) / 2);
+}
+function mtPrim13(m) {
+  const ant = mtPrimeira13(m);
+  m.prim13Auto = !ant;
+  m.prim13 = ant ? calcHol(ant).venc : mtPrim13Estimada(m);
+}
 function mtDecimo(m) {
-  const ano = (m.competencia || "").slice(0, 4), primeira = m.tipo === "13º 1ª parcela";
-  const p = m.modo === "avulso" ? {admissao: (m.avulso || {}).admissao || ""} : pessoaPorId(m.pessoaId);
+  const ano = (m.competencia || "").slice(0, 4), primeira = m.tipo === "13º 1ª parcela", p = mtPessoa13(m);
   m.avos13 = p && p.admissao && /^\d{4}$/.test(ano) ? avos13(p, ano, primeira ? 11 : 12) : 12;
-  const nome = norm((m.avulso || {}).nome || "").trim();
-  const ant = db.holerites.find(h => h.tipo === "13º 1ª parcela" && h.competencia.slice(0, 4) === ano && (m.modo === "avulso" ? h.avulso && nome && norm(h.avulso.nome) === nome : m.pessoaId && h.pessoaId === m.pessoaId));
-  m.prim13 = ant ? calcHol(ant).venc : 0;
+  mtPrim13(m);
 }
 const mtVinculo = m => m.modo === "avulso" ? (m.avulso || {}).vinculo || "CLT" : (pessoaPorId(m.pessoaId) || {}).vinculo || "CLT";
 const mtAvulso = m => ({...m.avulso, nome: (m.avulso.nome || "").trim(), salario: +m.sal || 0, dependentes: +m.dep || 0});
@@ -1701,7 +1721,7 @@ const mtAvulso = m => ({...m.avulso, nome: (m.avulso.nome || "").trim(), salario
 function calcMontagem(m) {
   const N = k => Math.max(0, +m[k] || 0);
   const vinc = mtVinculo(m), clt = vinc === "CLT", pl = vinc === "Pró-labore", est = vinc === "Estágio";
-  const ferias = clt && m.tipo === "Férias", dec = clt && ehDecimo(m.tipo), primeira = dec && m.tipo === "13º 1ª parcela";
+  const ferias = clt && m.tipo === "Férias", dec = clt && ehDecimo(m.tipo), primeira = dec && m.tipo === "13º 1ª parcela", integral = dec && m.tipo === "13º integral";
   const prov = [], desc = [];
   const P = (cod, d, ref, v, x) => { v = r2(v); if (v > 0) prov.push({cod, desc: d, ref, t: "V", v, ...(x || {})}); return v > 0 ? v : 0; };
   const D = (cod, d, ref, v, x) => { v = r2(v); if (v > 0) desc.push({cod, desc: d, ref, t: "D", v, ...(x || {})}); return v > 0 ? v : 0; };
@@ -1722,14 +1742,15 @@ function calcMontagem(m) {
     const a = P("062", "ABONO PECUNIÁRIO", ab + " dias", (sal + insal + peric + med) / 30 * ab, NI);
     P("063", "1/3 S/ ABONO PECUNIÁRIO", "", a / 3, NI);
   } else if (dec) {
-    /* 13º = (salário + adicionais + média de variáveis) ÷ 12 × meses; 1ª parcela = metade, sem INSS e IRRF */
+    /* 13º = (salário + adicionais + média de variáveis) ÷ 12 × meses; 1ª parcela = metade, sem INSS e IRRF;
+       2ª parcela = 13º inteiro menos a 1ª parcela, com INSS e IRRF sobre o inteiro; integral = tudo de uma vez */
     const avos = Math.min(12, Math.round(N("avos13"))), med = N("med13");
     const fixo = r2((sal + insal + peric) / 12 * avos), media = r2(med / 12 * avos);
     if (primeira) P("041", "13º SALÁRIO — 1ª PARCELA", avos + "/12", (fixo + media) / 2);
     else {
-      P("042", "13º SALÁRIO", avos + "/12", fixo);
+      P("042", integral ? "13º SALÁRIO INTEGRAL" : "13º SALÁRIO", avos + "/12", fixo);
       P("044", "MÉDIA DE VARIÁVEIS S/ 13º SALÁRIO", avos + "/12", media);
-      D("043", "ADIANTAMENTO 13º SALÁRIO", "", Math.min(N("prim13"), fixo + media));
+      if (!integral) D("043", "ADIANTAMENTO 13º SALÁRIO", "", Math.min(N("prim13"), fixo + media));
     }
   } else {
     P(pl ? "9380" : "001", pl ? "PRÓ-LABORE" : est ? "BOLSA-AUXÍLIO" : "SALÁRIO BASE", dias === 30 ? (clt ? fmtH(jor) : "30 dias") : Math.round(dias) + " dias", sal * prop);
@@ -1772,7 +1793,7 @@ function calcMontagem(m) {
   if (clt && !primeira) { inss = inssEmpregado(baseInss); D("903", "INSS", baseInss ? fmtPct(inss / baseInss) : "", inss); }
   else if (pl) { inss = r2(Math.min(baseInss, TAB.teto) * TAB.proLabore); D("843", "INSS PRÓ-LABORE", "11,00%", inss); }
   const pensao = N("pensaoPct") ? r2(Math.max(0, trib - inss) * N("pensaoPct") / 100) : N("pensaoValor");
-  /* IRRF do 13º: tributação exclusiva, sobre o total, só na 2ª parcela (mesma tabela e redutor de 2026) */
+  /* IRRF do 13º: tributação exclusiva, sobre o total, na 2ª parcela ou no integral (mesma tabela e redutor de 2026) */
   const ir = primeira ? {base: 0, aliquota: 0, valor: 0} : irrfDed(trib, inss + N("dep") * TAB.dependente + pensao);
   D("904", "IRRF", ir.valor ? fmtPct(ir.aliquota) : "", ir.valor);
   D("410", "PENSÃO ALIMENTÍCIA", N("pensaoPct") ? pctTxt(N("pensaoPct")) : "", pensao);
@@ -1786,14 +1807,17 @@ function calcMontagem(m) {
   D("436", "CONTRIBUIÇÃO SINDICAL / ASSISTENCIAL", "", N("sindical"));
   D("437", "CONVÊNIO FARMÁCIA", "", N("farmacia"));
   for (const x of m.extras || []) if (x.t === "D") D(x.cod || "490", x.desc || "OUTROS DESCONTOS", x.ref || "", +x.v || 0);
-  return {itens: [...prov, ...desc], ir, info: {vinc, clt, pl, est, ferias, dec, primeira, vh, jor, uteis, dsr, vari, baseInss, trib, inss, pensao, avisoSf}};
+  return {itens: [...prov, ...desc], ir, info: {vinc, clt, pl, est, ferias, dec, primeira, integral, vh, jor, uteis, dsr, vari, baseInss, trib, inss, pensao, avisoSf}};
 }
 
 function montarHol(id, base) {
   const orig = id ? db.holerites.find(x => x.id === id) : null;
   let m;
-  if (!base && orig && orig.montagem) m = JSON.parse(JSON.stringify(orig.montagem));
-  else {
+  if (!base && orig && orig.montagem) {
+    m = JSON.parse(JSON.stringify(orig.montagem));
+    /* 2ª parcela sem a 1ª descontada (versões antigas) ou com a 1ª estimada: procura de novo a 1ª parcela lançada */
+    if (m.tipo === "13º 2ª parcela" && (m.prim13Auto || m.prim13Auto === undefined && !(+m.prim13))) mtPrim13(m);
+  } else {
     const b = base || orig || {};
     const comp = /^\d{4}-\d{2}$/.test(b.competencia || "") ? b.competencia : compSel;
     const p = pessoaPorId(b.pessoaId);
@@ -1812,7 +1836,8 @@ function montarHol(id, base) {
         const d = its.find(i => /^13º SAL[AÁ]RIO/i.test(i.desc)), a = String((d || {}).ref || "").match(/^(\d+)\s*\/\s*12$/);
         if (a) m.avos13 = +a[1];
         const ad = its.find(i => /^ADIANTAMENTO 13º/i.test(i.desc));
-        if (ad) m.prim13 = +ad.v || 0;
+        if (ad) { m.prim13 = +ad.v || 0; m.prim13Auto = false; }
+        else if (m.prim13Auto) m.prim13 = mtPrim13Estimada(m);
       }
       const sb = !ferias && its.find(i => /^(SAL[AÁ]RIO BASE|BOLSA-AUX[IÍ]LIO|PR[OÓ]-LABORE)$/i.test(i.desc));
       /* dias de salário que reproduzem o valor já lançado (ex.: 15 dias de um mês de 31 = 14,5161) */
@@ -1846,7 +1871,7 @@ function montarHol(id, base) {
         txt("avulso.cpf", "CPF", "c2", 'inputmode="numeric"', "avulso") + txt("avulso.cargo", "Cargo", "c2", "", "avulso") + txt("avulso.cbo", "CBO", "c1", 'inputmode="numeric"', "avulso") + txt("avulso.codigo", "Matrícula", "c1", "", "avulso") +
         txt("avulso.admissao", "Admissão", "c2", 'type="date"', "avulso") + txt("avulso.razao", "Empresa (razão social)", "c2", "", "avulso") + txt("avulso.cnpj", "CNPJ", "c2", 'inputmode="numeric"', "avulso") +
         campo("Competência *", `<input type="month" data-k="competencia" data-tp="t" id="mtComp">`, "c2") +
-        campo("Tipo", `<select data-k="tipo" data-tp="t" id="mtTipo">${MT_TIPOS.map(t => `<option value="${t}">${t === "Mensal" ? "Mensal (salário)" : t.replace("13º", "13º salário —")}</option>`).join("")}</select>`, "c2", "rescisão: use Novo contracheque") +
+        campo("Tipo", `<select data-k="tipo" data-tp="t" id="mtTipo">${MT_TIPOS.map(t => `<option value="${t}">${MT_ROTULO[t] || t}</option>`).join("")}</select>`, "c2", "rescisão: use Novo contracheque") +
         `<div class="c2 mt-info" id="mtTipoInfo"></div>`)}
       ${sec("2. Salário e jornada", "",
         num("sal", "Salário base", "c2", "", "v") + num("jornada", "Horas por mês", "c1", "220, 200, 180…", "n", "clt") + num("diasSal", "Dias de salário", "c1", "30 = mês cheio", "n", "mensal") + num("dep", "Dependentes IR", "c2", "", "n") +
@@ -1942,14 +1967,17 @@ function montarHol(id, base) {
   $("#mtAddX").onclick = () => { ler(); m.extras.push({desc: "", ref: "", t: "V", v: 0, inc: true, ir: true}); desenharX(); atualizar(); $$("#mtExtras .x-desc").pop().focus(); };
   function atualizar() {
     const c = calcMontagem(m), i = c.info;
-    const cd = {clt: i.clt, pl: i.pl, est: i.est, naopl: !i.pl, mensal: !i.ferias && !i.dec, ferias: i.ferias, dec: i.dec, dec2: i.dec && !i.primeira, naodec: !i.dec, avulso: m.modo === "avulso", cadastro: m.modo !== "avulso"};
+    const cd = {clt: i.clt, pl: i.pl, est: i.est, naopl: !i.pl, mensal: !i.ferias && !i.dec, ferias: i.ferias, dec: i.dec, dec2: i.dec && !i.primeira && !i.integral, naodec: !i.dec, avulso: m.modo === "avulso", cadastro: m.modo !== "avulso"};
     $$("[data-so]", root).forEach(el => el.hidden = !el.dataset.so.split(" ").every(k => cd[k]));
     const p = pessoaPorId(m.pessoaId);
     $("#mtVinc").innerHTML = p ? `<b>${esc(p.vinculo || "")}</b> · ${esc(nomeEmp(empPorId(p.empresaId)))}${p.cargo ? " · " + esc(p.cargo) : ""}` : "";
-    $("#mtTipoInfo").textContent = m.tipo !== "Mensal" && !i.clt ? "Férias e 13º só para CLT — calculando como mensal." : i.dec ? (i.primeira ? "1ª parcela: até 30/11, sem INSS e IRRF (só FGTS)." : "2ª parcela: até 20/12, com INSS e IRRF sobre o 13º inteiro.") : "";
+    $("#mtTipoInfo").textContent = m.tipo !== "Mensal" && !i.clt ? "Férias e 13º só para CLT — calculando como mensal." : i.dec ? (i.primeira ? "1ª parcela: até 30/11, metade do 13º, sem INSS e IRRF (só FGTS)." : i.integral ? "Integral (parcela única): o 13º inteiro de uma vez, até 30/11, com INSS e IRRF. Use quando não houver 1ª parcela." : "2ª parcela: até 20/12, desconta a 1ª parcela, com INSS e IRRF sobre o 13º inteiro.") : "";
     if (i.dec) {
       const tot = r2((+m.sal + r2(TAB.salarioMinimo * (+m.insalPct || 0) / 100) + (m.peric ? r2(+m.sal * .3) : 0) + (+m.med13 || 0)) / 12 * Math.min(12, Math.round(+m.avos13 || 0)));
-      $("#mt13").innerHTML = `13º integral: <b>${fmtR(tot)}</b> = (salário${+m.insalPct || m.peric ? " + adicionais" : ""}${+m.med13 ? " + médias" : ""}) ÷ 12 × ${Math.min(12, Math.round(+m.avos13 || 0))} meses` + (i.primeira ? ` · 1ª parcela (metade): <b>${fmtR(r2(tot / 2))}</b>` : ` · já pago na 1ª parcela: <b>${fmtR(+m.prim13 || 0)}</b> · a receber antes dos descontos: <b>${fmtR(Math.max(0, r2(tot - (+m.prim13 || 0))))}</b>`);
+      $("#mt13").innerHTML = `13º integral: <b>${fmtR(tot)}</b> = (salário${+m.insalPct || m.peric ? " + adicionais" : ""}${+m.med13 ? " + médias" : ""}) ÷ 12 × ${Math.min(12, Math.round(+m.avos13 || 0))} meses` + (i.primeira ? ` · 1ª parcela (metade): <b>${fmtR(r2(tot / 2))}</b>`
+        : i.integral ? ` · pago de uma vez, sem desconto de 1ª parcela` + (mtPrimeira13(m) ? ` <br>⚠ Já existe 1ª parcela lançada em ${esc((m.competencia || "").slice(0, 4))} — neste caso use <b>2ª parcela</b>.` : "")
+        : ` · já pago na 1ª parcela: <b>${fmtR(+m.prim13 || 0)}</b> · a receber antes dos descontos: <b>${fmtR(Math.max(0, r2(tot - (+m.prim13 || 0))))}</b>`
+          + (m.prim13Auto ? `<br>Nenhuma 1ª parcela lançada em ${esc((m.competencia || "").slice(0, 4))}: o app descontou a metade do 13º (o valor da 1ª parcela). Se pagou outro valor, ajuste “1ª parcela já paga”; se não houve 1ª parcela, escolha <b>13º integral</b>.` : ""));
     }
     const dm = diasDoMes(m.competencia);
     $("#mtFer").innerHTML = dm.fer.length ? `Feriados nacionais em ${mesNome(m.competencia)}: ${dm.fer.map(d => `<b>${fmtD(d).slice(0, 5)}</b> (${SEMANA[diaSemana(d)]})`).join(", ")}` : /^\d{4}-\d{2}$/.test(m.competencia || "") ? `Sem feriado nacional em ${mesNome(m.competencia)}.` : "";
@@ -1973,7 +2001,9 @@ function montarHol(id, base) {
       if (k === "competencia" && m.modo === "cadastro") { m.diasSal = mtDiasSal(pessoaPorId(m.pessoaId), m.competencia); porK("diasSal"); }
     }
     /* 13º: refaz os meses e a 1ª parcela já paga quando muda a pessoa, o ano ou a parcela */
+    if (k === "prim13") m.prim13Auto = false;
     if (ehDecimo(m.tipo) && ["tipo", "pessoaId", "competencia", "avulso.admissao", "avulso.nome"].includes(k) || ev.target.name === "mtModo" && ehDecimo(m.tipo)) { mtDecimo(m); porK("avos13", "prim13"); }
+    else if (m.prim13Auto && ["sal", "insalPct", "peric", "med13", "avos13"].includes(k)) { m.prim13 = mtPrim13Estimada(m); porK("prim13"); }
     atualizar();
   });
   function salvar() {
